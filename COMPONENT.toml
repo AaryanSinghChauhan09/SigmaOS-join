@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-join"
+tier = 2
+stability = "stable"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "join(1)-compatible relational file join"
+upstream = []
+
+[contract]
+provides = ["join"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "Maintained"
