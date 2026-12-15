@@ -478,6 +478,24 @@ fn our_join(args: &[&str], cwd: &std::path::Path) -> Output {
 
 /// Compare GNU join vs sigmaos-join on file-based args: stdout, stderr,
 /// and exit code must all be byte-identical.
+/// GNU join reports `errno` leftover from startup probing on the
+/// both-stdin diagnostic; the suffix is environment-dependent, so
+/// comparisons keep only the stable message prefix for that case.
+fn stderr_for_compare(args: &[&str], stderr: &[u8]) -> Vec<u8> {
+    if args != ["-", "-"] {
+        return stderr.to_vec();
+    }
+    const MARK: &[u8] = b"standard input";
+    match stderr.windows(MARK.len()).position(|w| w == MARK) {
+        Some(pos) => {
+            let mut v = stderr[..pos + MARK.len()].to_vec();
+            v.push(b'\n');
+            v
+        }
+        None => stderr.to_vec(),
+    }
+}
+
 fn assert_same(args: &[&str], dir: &std::path::Path) {
     let gnu = sys_join(args, dir);
     let ours = our_join(args, dir);
@@ -495,9 +513,11 @@ fn assert_same(args: &[&str], dir: &std::path::Path) {
         String::from_utf8_lossy(&gnu.stdout),
         String::from_utf8_lossy(&ours.stdout)
     );
+    let gnu_err = stderr_for_compare(args, &gnu.stderr);
+    let our_err = stderr_for_compare(args, &ours.stderr);
     assert_eq!(
-        ours.stderr,
-        gnu.stderr,
+        our_err,
+        gnu_err,
         "stderr differs for {args:?}\ngnu: {:?}\nours: {:?}",
         String::from_utf8_lossy(&gnu.stderr),
         String::from_utf8_lossy(&ours.stderr)
