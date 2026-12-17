@@ -23,3 +23,7 @@ cargo fmt --check
 ## Component notes
 
 - join(1)-compatible relational file join
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-join-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
