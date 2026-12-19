@@ -1,6 +1,6 @@
 ---
 name: sigmaos-join-maintenance
-description: Maintain SigmaOS-join (system): join(1)-compatible relational file join
+description: "Maintain SigmaOS-join (system): join(1)-compatible relational file join"
 ---
 
 # SigmaOS-join Maintenance & Parity Skill
