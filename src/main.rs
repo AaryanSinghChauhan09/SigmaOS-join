@@ -130,6 +130,18 @@ enum LongKind {
     Version,
 }
 
+fn canonical_name(k: LongKind) -> &'static str {
+    match k {
+        LongKind::IgnoreCase => "ignore-case",
+        LongKind::CheckOrder => "check-order",
+        LongKind::NoCheckOrder => "nocheck-order",
+        LongKind::Header => "header",
+        LongKind::ZeroTerminated => "zero-terminated",
+        LongKind::Help => "help",
+        LongKind::Version => "version",
+    }
+}
+
 const LONGOPTS: &[(&str, LongKind)] = &[
     ("ignore-case", LongKind::IgnoreCase),
     ("check-order", LongKind::CheckOrder),
@@ -150,7 +162,7 @@ fn getopt_error(msg: String) -> ! {
     try_help();
 }
 
-fn resolve_long(name: &[u8]) -> Result<LongKind, String> {
+fn resolve_long(name: &[u8], disp: &[u8]) -> Result<LongKind, String> {
     let n = String::from_utf8_lossy(name);
     let matches: Vec<LongKind> = LONGOPTS
         .iter()
@@ -170,7 +182,7 @@ fn resolve_long(name: &[u8]) -> Result<LongKind, String> {
             let poss: Vec<String> = names.iter().map(|s| format!("'--{}'", s)).collect();
             Err(format!(
                 "option '--{}' is ambiguous; possibilities: {}",
-                n,
+                String::from_utf8_lossy(disp),
                 poss.join(" ")
             ))
         }
@@ -441,7 +453,7 @@ fn parse_args(args: &[OsString]) -> Parser {
                     }
                     None => name.to_vec(),
                 };
-                let kind = match resolve_long(name) {
+                let kind = match resolve_long(name, &disp) {
                     Ok(k) => k,
                     Err(mut e) => {
                         if e.starts_with("unrecognized option") {
@@ -454,8 +466,10 @@ fn parse_args(args: &[OsString]) -> Parser {
                     }
                 };
                 if inline.is_some() {
-                    let nm = String::from_utf8_lossy(name);
-                    getopt_error(format!("option '--{}' doesn't allow an argument", nm));
+                    getopt_error(format!(
+                        "option '--{}' doesn't allow an argument",
+                        canonical_name(kind)
+                    ));
                 }
                 apply(&mut p, 0, Some(kind), None, false);
             } else {
