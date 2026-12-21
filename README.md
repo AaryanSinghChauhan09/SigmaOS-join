@@ -41,13 +41,22 @@ from 1.  FORMAT is one or more comma or blank separated specifications,
 each being 'FILENUM.FIELD' or '0'.  Default FORMAT outputs the join field,
 ```
 
-## Next milestone
-
-Maintained
-
 ## Test evidence
 
 cargo test
+
+## Quick start
+
+```sh
+cargo build --release
+cargo run --release -- --help
+# or install: cargo install --path .
+```
+
+## What's next
+
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## Build & Test
 
