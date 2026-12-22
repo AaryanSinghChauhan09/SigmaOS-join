@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  join
+- Provides:  `join`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
