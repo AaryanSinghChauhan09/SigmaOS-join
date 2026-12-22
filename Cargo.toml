@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS join — join lines of two files on a common field"
+description = "join(1)-compatible relational file join"
 license = "GPL-3.0-or-later"
 publish = false
 
