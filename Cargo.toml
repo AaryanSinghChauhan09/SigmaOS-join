@@ -6,6 +6,7 @@ rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
 description = "join(1)-compatible relational file join"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-join"
 publish = false
 
 [lib]
